@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CalmZone - Visitor Creative</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to bottom, #FFECB3, #FFE0B2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        min-height: 100vh;
+        color: #BF360C;
+    }
+    .visitor-card {
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        width: 400px;
+        text-align: center;
+        position: relative;
+    }
+    h1 { margin-bottom: 20px; }
+    button { margin: 12px; padding: 12px 25px; font-size: 16px; border: none; border-radius: 6px; background-color: #FFA000; color: white; cursor: pointer; transition: 0.3s; }
+    button:hover { background-color: #FF6F00; }
+    audio { width: 90%; margin-bottom: 20px; border-radius: 8px; }
+    #breath { font-size: 20px; margin: 15px 0; color: #FF6F00; }
+    .quote-box { background-color: #FFECB3; padding: 15px; border-radius: 10px; margin-top: 15px; }
+</style>
+</head>
+<body>
+<div class="visitor-card">
+    <h1>Welcome Visitor</h1>
+    <audio controls autoplay loop>
+        <source src="C:\Users\subas\OneDrive\Desktop\hackathon\audio1.mp3" type="audio/mp3">
+
+        Your browser does not support the audio tag.
+    </audio>
+    <div id="breath">Inhale...</div>
+    <p>Enjoy a peaceful moment and explore CalmZone.</p>
+    <div class="quote-box" id="quote">Click button for a peaceful quote</div>
+    <button onclick="newQuote()">New Quote</button>
+    <div>
+        <button onclick="location.href='home_new.html'">Go to Home</button>
+        <button onclick="location.href='login_new.html'">Login</button>
+        <button onclick="location.href='signup_new.html'">Sign Up</button>
+    </div>
+</div>
+<script>
+// Breathing text animation
+let breathTexts = ['Inhale...', 'Hold...', 'Exhale...'];
+let breathIndex = 0;
+function updateBreath() {
+    document.getElementById('breath').innerText = breathTexts[breathIndex];
+    breathIndex = (breathIndex + 1) % breathTexts.length;
+}
+setInterval(updateBreath, 2000);
+
+// Quote generator
+const quotes = [
+    'Peace begins with a smile.',
+    'Inhale calmness, exhale stress.',
+    'The quieter you become, the more you hear.',
+    'Meditation is the key to unlocking inner peace.',
+    'Relax, breathe, and let go.'
+];
+function newQuote() {
+    const randomIndex = Math.floor(Math.random() * quotes.length);
+    document.getElementById('quote').innerText = quotes[randomIndex];
+}
+</script>
+</body>
+</html>
+

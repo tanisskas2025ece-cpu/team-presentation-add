@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CalmZone - Sign Up Creative</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to bottom, #A8E6CF, #DCEDC1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        min-height: 100vh;
+        color: #00695C;
+    }
+    .signup-card {
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        width: 400px;
+        text-align: center;
+        position: relative;
+    }
+    h1 { margin-bottom: 20px; }
+    input, select { display: block; width: 90%; margin: 12px auto; padding: 10px; border-radius: 6px; border: 1px solid #81C784; }
+    button { margin: 12px; padding: 12px 25px; font-size: 16px; border: none; border-radius: 6px; background-color: #4DB6AC; color: white; cursor: pointer; transition: 0.3s; }
+    button:hover { background-color: #00796B; }
+    audio { width: 90%; margin-bottom: 20px; border-radius: 8px; }
+    #breath { font-size: 20px; margin: 15px 0; color: #00796B; }
+    .quote-box { background-color: #B2DFDB; padding: 15px; border-radius: 10px; margin-top: 15px; }
+</style>
+</head>
+<body>
+<div class="signup-card">
+    <h1>Sign Up & Relax</h1>
+    <audio controls autoplay loop>
+        <source src="meditation_audio.mp3" type="audio/mpeg">
+        Your browser does not support the audio tag.
+    </audio>
+    <div id="breath">Inhale...</div>
+    <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <input type="password" placeholder="Confirm Password" required>
+        <label>Gender:</label>
+        <select>
+            <option value="">Select Gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+        </select>
+        <label>Upload Profile Picture:</label>
+        <input type="file" accept="image/*">
+        <label><input type="checkbox" required> I agree to the Terms & Conditions</label>
+        <button type="submit">Sign Up</button>
+    </form>
+    <div class="quote-box" id="quote">Click button for a peaceful quote</div>
+    <button onclick="newQuote()">New Quote</button>
+    <div>
+        <button onclick="location.href='home_new.html'">Back to Home</button>
+        <button onclick="location.href='login_new.html'">Go to Login</button>
+    </div>
+</div>
+<script>
+// Breathing text animation
+let breathTexts = ['Inhale...', 'Hold...', 'Exhale...'];
+let breathIndex = 0;
+function updateBreath() {
+    document.getElementById('breath').innerText = breathTexts[breathIndex];
+    breathIndex = (breathIndex + 1) % breathTexts.length;
+}
+setInterval(updateBreath, 2000); // changes every 2 seconds
+
+// Quote generator
+const quotes = [
+    'Peace begins with a smile.',
+    'Inhale calmness, exhale stress.',
+    'The quieter you become, the more you hear.',
+    'Meditation is the key to unlocking inner peace.',
+    'Relax, breathe, and let go.'
+];
+function newQuote() {
+    const randomIndex = Math.floor(Math.random() * quotes.length);
+    document.getElementById('quote').innerText = quotes[randomIndex];
+}
+</script>
+</body>
+</html>

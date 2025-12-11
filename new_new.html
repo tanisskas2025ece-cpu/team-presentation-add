@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calm Zone | Multi Option Space</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* ANIMATED BACKGROUND */
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(120deg, #2dd4bf, #60a5fa, #a855f7, #f97316);
+            background-size: 300% 300%;
+            animation: bgMove 18s ease infinite;
+        }
+
+        @keyframes bgMove {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* MAIN CONTAINER */
+        .calm-shell {
+            width: 100%;
+            max-width: 1100px;
+            position: relative;
+        }
+
+        .glow-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .glow-1 {
+            width: 200px;
+            height: 200px;
+            background: #93c5fd;
+            top: -40px;
+            left: -20px;
+        }
+
+        .glow-2 {
+            width: 220px;
+            height: 220px;
+            background: #a5b4fc;
+            bottom: -40px;
+            right: -10px;
+        }
+
+        .calm-card {
+            position: relative;
+            z-index: 1;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 26px;
+            padding: 22px 24px 26px;
+            backdrop-filter: blur(18px);
+            box-shadow: 0 28px 60px rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            color: #e5e7eb;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-circle {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #facc15, #fb7185, #6366f1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 12px 30px rgba(248, 250, 252, 0.4);
+        }
+
+        .title-group h1 {
+            font-size: 22px;
+            color: #f9fafb;
+        }
+
+        .title-group p {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .tag {
+            font-size: 11px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(191, 219, 254, 0.8);
+            background: rgba(15, 23, 42, 0.7);
+            color: #bfdbfe;
+        }
+
+        /* TAB NAVIGATION */
+        .tabs {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 999px;
+            padding: 6px;
+            border: 1px solid rgba(55, 65, 81, 0.9);
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 90px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: none;
+            background: transparent;
+            color: #9ca3af;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.1s;
+        }
+
+        .tab-btn span {
+            font-size: 14px;
+            margin-right: 4px;
+        }
+
+        .tab-btn.active {
+            background: radial-gradient(circle at 20% 20%, #22d3ee, #6366f1);
+            color: #f9fafb;
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* SECTIONS */
+        .content {
+            margin-top: 18px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section {
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 22px;
+            padding: 14px 16px 18px;
+            border: 1px solid rgba(55, 65, 81, 0.8);
+        }
+
+        .section h2 {
+            font-size: 15px;
+            margin-bottom: 4px;
+            color: #e5e7eb;
+        }
+
+        .section small {
+            font-size: 11px;
+            color: #9ca3af;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* BREATHING ZONE */
+        .breath-center {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .breath-circle {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 25% 25%, #22c55e, #22d3ee, #6366f1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: 600;
+            font-size: 18px;
+            color: #f9fafb;
+            box-shadow: 0 20px 45px rgba(34, 211, 238, 0.6);
+            transition: transform 3s ease-in-out, box-shadow 0.5s ease;
+        }
+
+        .breath-circle.breathe {
+            transform: scale(1.18);
+            box-shadow: 0 30px 60px rgba(129, 140, 248, 0.8);
+        }
+
+        .breath-info {
+            font-size: 12px;
+            color: #cbd5f5;
+            text-align: center;
+        }
+
+        .btn-main {
+            padding: 6px 16px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: #0f172a;
+            background: linear-gradient(135deg, #e0f2fe, #f9a8d4);
+            box-shadow: 0 10px 24px rgba(248, 250, 252, 0.4);
+            transition: transform 0.1s ease, box-shadow 0.2s ease, opacity 0.2s;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 30px rgba(248, 250, 252, 0.55);
+            opacity: 0.96;
+        }
+
+        .btn-main:active {
+            transform: translateY(1px);
+            box-shadow: 0 7px 14px rgba(15, 23, 42, 0.7);
+        }
+
+        /* MOOD CHIPS */
+        .mood-row {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .mood-chip {
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.9);
+            font-size: 11px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: #e5e7eb;
+            background: rgba(31, 41, 55, 0.8);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+        }
+
+        .mood-chip:hover {
+            background: rgba(55, 65, 81, 0.9);
+            box-shadow: 0 8px 16px rgba(15, 23, 42, 0.7);
+            transform: translateY(-1px);
+        }
+
+        .mood-chip.active {
+            background: linear-gradient(135deg, #22d3ee, #6366f1);
+            box-shadow: 0 10px 24px rgba(59, 130, 246, 0.8);
+        }
+
+        .mood-message {
+            margin-top: 10px;
+            font-size: 12px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px dashed rgba(148, 163, 184, 0.8);
+            color: #e5e7eb;
+        }
+
+        /* AUDIO & VIDEO OPTION LISTS */
+        .media-list {
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .media-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 12px;
+            padding: 8px 10px;
+            border: 1px solid rgba(55, 65, 81, 0.9);
+        }
+
+        .media-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .media-title {
+            font-size: 13px;
+            color: #e5e7eb;
+        }
+
+        .media-tag {
+            font-size: 10px;
+            color: #9ca3af;
+        }
+
+        .media-btn {
+            font-size: 11px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            color: #0b1120;
+            box-shadow: 0 8px 18px rgba(56, 189, 248, 0.5);
+            transition: transform 0.1s, box-shadow 0.2s, opacity 0.2s;
+        }
+
+        .media-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 11px 24px rgba(59, 130, 246, 0.7);
+            opacity: 0.96;
+        }
+
+        .media-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 7px 14px rgba(15, 23, 42, 0.8);
+        }
+
+        .media-player {
+            margin-top: 10px;
+            width: 100%;
+            border-radius: 12px;
+            background: #000;
+        }
+
+        /* JOURNAL SECTION */
+        textarea {
+            margin-top: 10px;
+            width: 100%;
+            min-height: 120px;
+            border-radius: 16px;
+            border: 1px solid rgba(148, 163, 184, 0.8);
+            background: rgba(15, 23, 42, 0.9);
+            color: #e5e7eb;
+            font-size: 12px;
+            padding: 8px 10px;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.7);
+        }
+
+        .journal-hint {
+            margin-top: 6px;
+            font-size: 10px;
+            color: #9ca3af;
+        }
+
+        .footer {
+            margin-top: 12px;
+            font-size: 10px;
+            text-align: center;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+<div class="calm-shell">
+    <div class="glow-circle glow-1"></div>
+    <div class="glow-circle glow-2"></div>
+
+    <div class="calm-card">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-left">
+                <div class="logo-circle">🕊</div>
+                <div class="title-group">
+                    <h1>Calm Zone</h1>
+                    <p>Multiple options • One safe space to reset your mind.</p>
+                </div>
+            </div>
+            <span class="tag">Breathe • Audio • Video • Reflect</span>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab-btn active" data-target="breatheSection"><span>🌬</span>Breathe</button>
+            <button class="tab-btn" data-target="audioSection"><span>🎧</span>Audio Lounge</button>
+            <button class="tab-btn" data-target="videoSection"><span>🎥</span>Video Lounge</button>
+            <button class="tab-btn" data-target="journalSection"><span>📝</span>Journal</button>
+        </div>
+
+        <!-- CONTENT GRID -->
+        <div class="content">
+            <!-- LEFT SIDE: BREATH / MOOD -->
+            <div class="section" id="breatheSection">
+                <h2>1. Guided Breathing</h2>
+                <small>Inhale – Hold – Exhale (4 seconds each). Follow the glowing circle.</small>
+
+                <div class="breath-center">
+                    <div id="breathCircle" class="breath-circle">Tap Start</div>
+                    <p id="breathText" class="breath-info">
+                        Breathe in with the light, hold, then breathe out slowly. Your only job: be here.
+                    </p>
+                    <button id="breathBtn" class="btn-main">Start Calm Cycle</button>
+                </div>
+
+                <h2 style="margin-top:16px;">2. Mood Check</h2>
+                <small>Choose how you feel now. No judgment, just awareness.</small>
+
+                <div class="mood-row">
+                    <div class="mood-chip" data-mood="calm">😊 Calm</div>
+                    <div class="mood-chip" data-mood="stressed">😣 Stressed</div>
+                    <div class="mood-chip" data-mood="sad">😔 Low</div>
+                    <div class="mood-chip" data-mood="angry">😡 Irritated</div>
+                    <div class="mood-chip" data-mood="tired">😴 Tired</div>
+                </div>
+
+                <div id="moodMessage" class="mood-message">
+                    This space accepts you in any mood. Just notice how you feel without trying to change it immediately.
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE: SIDE PANEL SWITCHES BY TABS -->
+            <!-- AUDIO SECTION -->
+            <div class="section hidden" id="audioSection">
+                <h2>3. Audio Lounge</h2>
+                <small>Select any track and close your eyes for a minute.</small>
+
+                <div class="media-list">
+                    <div class="media-option">
+                        <div class="media-info">
+                            <span class="media-title">Rain on Window</span>
+                            <span class="media-tag">Soft rain, perfect for calming overthinking.</span>
+                        </div>
+                        <button class="media-btn"
+                                onclick="playAudio('rain.mp3')">Play</button>
+                    </div>
+                    <div class="media-option">
+                        <div class="media-info">
+                            <span class="media-title">Ocean Waves</span>
+                            <span class="media-tag">Imagine you’re sitting near the sea.</span>
+                        </div>
+                        <button class="media-btn"
+                                onclick="playAudio('ocean.mp3')">Play</button>
+                    </div>
+                    <div class="media-option">
+                        <div class="media-info">
+                            <span class="media-title">Soft Piano</span>
+                            <span class="media-tag">Gentle piano notes for deep focus or reflection.</span>
+                        </div>
+                        <button class="media-btn"
+                                onclick="playAudio('piano.mp3')">Play</button>
+                    </div>
+                </div>
+
+                <!-- MAIN AUDIO PLAYER -->
+                <audio id="audioPlayer" class="media-player" controls>
+                    <!-- Default dummy source; you can remove if you want -->
+                    <source src="C:\Users\subas\OneDrive\Desktop\hackathon\audio.mp3" type="audio/mp3">
+
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+
+            <!-- VIDEO SECTION -->
+            <div class="section hidden" id="videoSection">
+                <h2>4. Video Lounge</h2>
+                <small>Watch 30–60 seconds and match your breath to the slow movement.</small>
+
+                <div class="media-list">
+                    <div class="media-option">
+                        <div class="media-info">
+                            <span class="media-title">Forest Walk</span>
+                            <span class="media-tag">Green trees, slow walking view.</span>
+                        </div>
+                        <button class="media-btn"
+                                onclick="playVideo('forest.mp4')">Play</button>
+                    </div>
+                    <div class="media-option">
+                        <div class="media-info">
+                            <span class="media-title">Mountain Clouds</span>
+                            <span class="media-tag">Sky, mountains, and slow-moving clouds.</span>
+                        </div>
+                        <button class="media-btn"
+                                onclick="playVideo('clouds.mp4')">Play</button>
+                    </div>
+                    <div class="media-option">
+                        <div class="media-info">
+                            <span class="media-title">River Flow</span>
+                            <span class="media-tag">Water gently flowing through rocks.</span>
+                        </div>
+                        <button class="media-btn"
+                                onclick="playVideo('river.mp4')">Play</button>
+                    </div>
+                </div>
+
+                <!-- MAIN VIDEO PLAYER -->
+                <video id="videoPlayer" class="media-player"  height="300" width="300" controls muted>
+                    <!-- Default dummy source -->
+                    <source src="C:\Users\subas\OneDrive\Desktop\hackathon\video1.mp4" type="video/mp4">
+                    Your browser does not support the video element.
+                </video>
+            </div>
+
+            <!-- JOURNAL SECTION -->
+            <div class="section hidden" id="journalSection">
+                <h2>5. Reflection Journal</h2>
+                <small>Type freely. No rules, no marks, no expectations.</small>
+
+                <textarea id="journal" placeholder="Example: Right now I feel ______ because…"></textarea>
+                <p class="journal-hint">
+                    You don’t have to save or show this to anyone. The goal is to empty your mind a little.
+                </p>
+            </div>
+        </div>
+
+        <div class="footer">
+            Calm Zone • Built to give you multiple ways to pause: breath, sound, visuals, and words.
+        </div>
+    </div>
+</div>
+
+<script>
+    // ------- TABS SWITCHING -------
+    const tabs = document.querySelectorAll('.tab-btn');
+    const sections = {
+        breatheSection: document.getElementById('breatheSection'),
+        audioSection: document.getElementById('audioSection'),
+        videoSection: document.getElementById('videoSection'),
+        journalSection: document.getElementById('journalSection'),
+    };
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            // Change active tab
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            // Show relevant section, hide others
+            const target = tab.getAttribute('data-target');
+            for (const key in sections) {
+                if (key === target) {
+                    sections[key].classList.remove('hidden');
+                } else {
+                    sections[key].classList.add('hidden');
+                }
+            }
+
+            // When switching away from audio/video, pause them
+            if (target !== 'audioSection') pauseAudio();
+            if (target !== 'videoSection') pauseVideo();
+        });
+    });
+
+    // ------- BREATHING CYCLE -------
+    const breathBtn = document.getElementById('breathBtn');
+    const breathText = document.getElementById('breathText');
+    const breathCircle = document.getElementById('breathCircle');
+    let breatheInterval = null;
+    let isBreathing = false;
+
+    const steps = [
+        { text: 'Inhale… 1 2 3 4', circleText: 'Inhale', className: 'breathe' },
+        { text: 'Hold… 1 2 3 4',   circleText: 'Hold',   className: 'breathe' },
+        { text: 'Exhale… 1 2 3 4', circleText: 'Exhale', className: '' }
+    ];
+
+    breathBtn.addEventListener('click', () => {
+        if (!isBreathing) {
+            startBreathing();
+        } else {
+            stopBreathing();
+        }
+    });
+
+    function startBreathing() {
+        isBreathing = true;
+        breathBtn.textContent = 'Stop Cycle';
+        let index = 0;
+
+        breathCircle.textContent = steps[0].circleText;
+        breathCircle.classList.add('breathe');
+        breathText.textContent = steps[0].text;
+
+        breatheInterval = setInterval(() => {
+            index = (index + 1) % steps.length;
+            breathText.textContent = steps[index].text;
+            breathCircle.textContent = steps[index].circleText;
+
+            if (steps[index].className === 'breathe') {
+                breathCircle.classList.add('breathe');
+            } else {
+                breathCircle.classList.remove('breathe');
+            }
+        }, 4000);
+    }
+
+    function stopBreathing() {
+        isBreathing = false;
+        breathBtn.textContent = 'Start Calm Cycle';
+        breathCircle.classList.remove('breathe');
+        breathCircle.textContent = 'Tap Start';
+        breathText.textContent =
+            'Breathe in with the light, hold, then breathe out slowly. Your only job: be here.';
+        clearInterval(breatheInterval);
+    }
+
+    // ------- MOOD HANDLER -------
+    const moodChips = document.querySelectorAll('.mood-chip');
+    const moodMessage = document.getElementById('moodMessage');
+
+    moodChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            moodChips.forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+
+            const mood = chip.getAttribute('data-mood');
+            const messages = {
+                calm: 'Nice. Store this calm feeling gently in your mind. You deserve peaceful moments like this.',
+                stressed: 'Slow breath in… slow breath out. You do not need to solve everything right now. One small step is enough.',
+                sad: 'Your sadness is valid. You can hold your feelings without rushing to hide or fix them.',
+                angry: 'Anger is a signal, not your identity. Breathe, then decide how you want to respond.',
+                tired: 'Your body and mind are asking for rest. Even a tiny break right now is an act of self-care.'
+            };
+
+            moodMessage.textContent = messages[mood] ||
+                'This space accepts you in any mood. Just notice how you feel without trying to change it immediately.';
+        });
+    });
+
+    // ------- AUDIO CONTROLS -------
+    const audioPlayer = document.getElementById('audioPlayer');
+
+    function playAudio(fileName) {
+        pauseVideo(); // don’t mix sound
+        audioPlayer.src = fileName;   // use your own mp3 names
+        audioPlayer.play().catch(() => {});
+    }
+
+    function pauseAudio() {
+        if (!audioPlayer.paused) {
+            audioPlayer.pause();
+        }
+    }
+
+    // ------- VIDEO CONTROLS -------
+    const videoPlayer = document.getElementById('videoPlayer');
+
+    function playVideo(fileName) {
+        pauseAudio();
+        videoPlayer.src = fileName;   // use your own mp4 names
+        videoPlayer.play().catch(() => {});
+    }
+
+    function pauseVideo() {
+        if (!videoPlayer.paused) {
+            videoPlayer.pause();
+        }
+    }
+</script>
+</body>
+</html>
